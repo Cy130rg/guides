@@ -1,0 +1,670 @@
+{
+  "uid": "net-screen",
+  "title": "Your internet connection",
+  "description": "Was the connection there, how quickly did it answer, how fast was it. Reads the data source named net-screen.",
+  "tags": [],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "ds",
+        "type": "datasource",
+        "query": "frser-sqlite-datasource",
+        "regex": "/^net-screen$/",
+        "hide": 2,
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Connection now",
+      "description": "What the newest check found.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "no checks yet",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "working",
+                  "color": "green",
+                  "index": 0
+                },
+                "2": {
+                  "text": "name lookup gone",
+                  "color": "purple",
+                  "index": 1
+                },
+                "3": {
+                  "text": "internet gone, router can't be checked",
+                  "color": "dark-red",
+                  "index": 2
+                },
+                "4": {
+                  "text": "internet gone",
+                  "color": "red",
+                  "index": 3
+                },
+                "5": {
+                  "text": "router silent",
+                  "color": "orange",
+                  "index": 4
+                },
+                "6": {
+                  "text": "no network",
+                  "color": "yellow",
+                  "index": 5
+                },
+                "0": {
+                  "text": "couldn't look",
+                  "color": "#8e8e8e",
+                  "index": 6
+                },
+                "-1": {
+                  "text": "no recent check",
+                  "color": "#8e8e8e",
+                  "index": 7
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT CASE WHEN CAST(strftime('%s', 'now') AS INTEGER) - ts_epoch > 300 THEN -1 ELSE CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END END AS \"Connection now\" FROM net_check ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT CASE WHEN CAST(strftime('%s', 'now') AS INTEGER) - ts_epoch > 300 THEN -1 ELSE CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END END AS \"Connection now\" FROM net_check ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Newest check",
+      "description": "How long ago the newest check was. Red means that the collector has stopped.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 300
+              }
+            ]
+          },
+          "noValue": "no checks yet",
+          "unit": "s",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT CAST(strftime('%s', 'now') AS INTEGER) - CAST(ts_epoch AS INTEGER) AS \"Newest check\" FROM net_check ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT CAST(strftime('%s', 'now') AS INTEGER) - CAST(ts_epoch AS INTEGER) AS \"Newest check\" FROM net_check ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Working, share of the time",
+      "description": "In the time shown above. Only checks that could look are counted. Time in which this computer was off or asleep isn't.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "no number",
+          "unit": "percent",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT CAST(10000.0 * SUM(state = 1) / SUM(state > 0) AS INTEGER) / 100.0 AS \"share\" FROM checks",
+          "queryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT CAST(10000.0 * SUM(state = 1) / SUM(state > 0) AS INTEGER) / 100.0 AS \"share\" FROM checks",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Not working, in total",
+      "description": "About how long, in the time shown above: one minute for each check that failed.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "noValue": "no number",
+          "unit": "m"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT SUM(state > 1) AS \"minutes\" FROM checks HAVING SUM(state > 0) > 0",
+          "queryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT SUM(state > 1) AS \"minutes\" FROM checks HAVING SUM(state > 0) > 0",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "state-timeline",
+      "title": "Was it working, and if not, what was gone?",
+      "description": "No network and router silent are on your side. Internet gone means that your router answered, but nothing behind it did. Name lookup gone means that the internet was there, but names like example.com weren't found. An empty place means that there was no check, because this computer was off or asleep. In a long time range a short outage is drawn longer than it was, so that you can see it.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "working": {
+                  "text": "working",
+                  "color": "green",
+                  "index": 0
+                },
+                "name lookup gone": {
+                  "text": "name lookup gone",
+                  "color": "purple",
+                  "index": 1
+                },
+                "internet gone, router can't be checked": {
+                  "text": "internet gone, router can't be checked",
+                  "color": "dark-red",
+                  "index": 2
+                },
+                "internet gone": {
+                  "text": "internet gone",
+                  "color": "red",
+                  "index": 3
+                },
+                "router silent": {
+                  "text": "router silent",
+                  "color": "orange",
+                  "index": 4
+                },
+                "no network": {
+                  "text": "no network",
+                  "color": "yellow",
+                  "index": 5
+                },
+                "couldn't look": {
+                  "text": "couldn't look",
+                  "color": "#8e8e8e",
+                  "index": 6
+                },
+                "no checks in this time": {
+                  "text": "no checks in this time",
+                  "color": "rgba(128,128,128,0.15)",
+                  "index": 7
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "no check",
+                  "color": "transparent",
+                  "index": 8
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8e8e8e",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "fillOpacity": 85,
+            "lineWidth": 0,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "showValue": "never",
+        "rowHeight": 0.9,
+        "alignValue": "left",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, 3 * $__interval_ms / 1000) AS INTEGER) * MAX(60, 3 * $__interval_ms / 1000) > ts + 60)) SELECT time, connection FROM (SELECT CAST(ts / MAX(60, 3 * $__interval_ms / 1000) AS INTEGER) * MAX(60, 3 * $__interval_ms / 1000) AS time, CASE MAX(state) WHEN 0 THEN 'couldn''t look' WHEN 1 THEN 'working' WHEN 2 THEN 'name lookup gone' WHEN 3 THEN 'internet gone, router can''t be checked' WHEN 4 THEN 'internet gone' WHEN 5 THEN 'router silent' WHEN 6 THEN 'no network' END AS connection FROM checks GROUP BY 1 UNION ALL SELECT time, NULL FROM hole UNION ALL SELECT $__from / 1000 + 60, 'no checks in this time' WHERE NOT EXISTS (SELECT 1 FROM checks)) ORDER BY time",
+          "queryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, 3 * $__interval_ms / 1000) AS INTEGER) * MAX(60, 3 * $__interval_ms / 1000) > ts + 60)) SELECT time, connection FROM (SELECT CAST(ts / MAX(60, 3 * $__interval_ms / 1000) AS INTEGER) * MAX(60, 3 * $__interval_ms / 1000) AS time, CASE MAX(state) WHEN 0 THEN 'couldn''t look' WHEN 1 THEN 'working' WHEN 2 THEN 'name lookup gone' WHEN 3 THEN 'internet gone, router can''t be checked' WHEN 4 THEN 'internet gone' WHEN 5 THEN 'router silent' WHEN 6 THEN 'no network' END AS connection FROM checks GROUP BY 1 UNION ALL SELECT time, NULL FROM hole UNION ALL SELECT $__from / 1000 + 60, 'no checks in this time' WHERE NOT EXISTS (SELECT 1 FROM checks)) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Answer time",
+      "description": "How long your router and the internet took to answer. Lower is better. Some routers never answer this question, and then there's only one line. A hole in the line means no answer or no check, see above.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "noValue": "No answer times in this time",
+          "displayName": "${__field.labels.part}",
+          "custom": {
+            "spanNulls": false,
+            "showPoints": "auto",
+            "lineWidth": 2
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "router"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "internet"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT time, part, value FROM (SELECT CAST(ts / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) AS time, 'router' AS part, AVG(router_ms) AS value FROM checks WHERE EXISTS (SELECT 1 FROM checks WHERE router_ms IS NOT NULL) GROUP BY 1 UNION ALL SELECT time, 'router', NULL FROM hole WHERE EXISTS (SELECT 1 FROM checks WHERE router_ms IS NOT NULL) UNION ALL SELECT CAST(ts / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) AS time, 'internet' AS part, AVG(internet_ms) AS value FROM checks WHERE EXISTS (SELECT 1 FROM checks WHERE internet_ms IS NOT NULL) GROUP BY 1 UNION ALL SELECT time, 'internet', NULL FROM hole WHERE EXISTS (SELECT 1 FROM checks WHERE internet_ms IS NOT NULL) UNION ALL SELECT 0, result, down_mbps FROM net_speed WHERE 0) ORDER BY time",
+          "queryText": "WITH checks AS (SELECT ts_epoch AS ts, router_ms, internet_ms, CASE WHEN link_ok = 0 THEN 6 WHEN internet_ok = 0 AND router_ok = 0 THEN 5 WHEN internet_ok = 0 AND router_ok = 1 THEN 4 WHEN internet_ok = 0 THEN 3 WHEN internet_ok = 1 AND dns_ok = 0 THEN 2 WHEN internet_ok = 1 AND dns_ok = 1 THEN 1 ELSE 0 END AS state, LEAD(ts_epoch) OVER (ORDER BY ts_epoch) AS next FROM net_check WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000), hole AS (SELECT CAST(ts + 60 AS INTEGER) AS time FROM checks WHERE COALESCE(next, MIN($__to / 1000, CAST(strftime('%s', 'now') AS INTEGER))) - ts > 300 AND (next IS NULL OR CAST(next / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) > ts + 60)) SELECT time, part, value FROM (SELECT CAST(ts / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) AS time, 'router' AS part, AVG(router_ms) AS value FROM checks WHERE EXISTS (SELECT 1 FROM checks WHERE router_ms IS NOT NULL) GROUP BY 1 UNION ALL SELECT time, 'router', NULL FROM hole WHERE EXISTS (SELECT 1 FROM checks WHERE router_ms IS NOT NULL) UNION ALL SELECT CAST(ts / MAX(60, $__interval_ms / 1000) AS INTEGER) * MAX(60, $__interval_ms / 1000) AS time, 'internet' AS part, AVG(internet_ms) AS value FROM checks WHERE EXISTS (SELECT 1 FROM checks WHERE internet_ms IS NOT NULL) GROUP BY 1 UNION ALL SELECT time, 'internet', NULL FROM hole WHERE EXISTS (SELECT 1 FROM checks WHERE internet_ms IS NOT NULL) UNION ALL SELECT 0, result, down_mbps FROM net_speed WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Speed",
+      "description": "One point for each test. A red point at the bottom is a test that failed, not a speed of 0.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Mbits",
+          "min": 0,
+          "noValue": "No speed tests in this time, or the speed test is turned off",
+          "displayName": "${__field.labels.part}",
+          "custom": {
+            "drawStyle": "points",
+            "pointSize": 8
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "down"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "up"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "test failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 12
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "no number"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(ts_epoch AS INTEGER) AS time, 'down' AS part, down_mbps AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND down_mbps IS NOT NULL UNION ALL SELECT CAST(ts_epoch AS INTEGER) AS time, 'up' AS part, up_mbps AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND up_mbps IS NOT NULL UNION ALL SELECT CAST(ts_epoch AS INTEGER) AS time, 'test failed' AS part, 0.0 AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND \"result\" = 'failed' UNION ALL SELECT 0, result, down_mbps FROM net_speed WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(ts_epoch AS INTEGER) AS time, 'down' AS part, down_mbps AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND down_mbps IS NOT NULL UNION ALL SELECT CAST(ts_epoch AS INTEGER) AS time, 'up' AS part, up_mbps AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND up_mbps IS NOT NULL UNION ALL SELECT CAST(ts_epoch AS INTEGER) AS time, 'test failed' AS part, 0.0 AS value FROM net_speed WHERE ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND \"result\" = 'failed' UNION ALL SELECT 0, result, down_mbps FROM net_speed WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    }
+  ]
+}

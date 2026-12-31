@@ -1,0 +1,976 @@
+{
+  "uid": "pc-screen",
+  "title": "Your computer",
+  "description": "Processor, memory, network, disk, temperatures and graphics card. Reads the data source named pc-screen.",
+  "tags": [],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "editable": true,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "ds",
+        "type": "datasource",
+        "query": "frser-sqlite-datasource",
+        "regex": "/^pc-screen$/",
+        "hide": 2,
+        "refresh": 1,
+        "multi": false,
+        "includeAll": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Processor now",
+      "description": "All cores together.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "no number",
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT cpu_busy_pct AS \"Processor now\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT cpu_busy_pct AS \"Processor now\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Memory in use",
+      "description": "Without what the system can free at once.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "no number",
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 95
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT 100.0 * mem_used_b / mem_total_b AS \"Memory in use\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT 100.0 * mem_used_b / mem_total_b AS \"Memory in use\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Memory running short",
+      "description": "The share of the last 10 seconds in which programs had to wait for memory. Below 1 percent it says none, from 10 percent on it's red. A Mac doesn't give this number.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "no number",
+          "unit": "percent",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 0,
+                "to": 0.999,
+                "result": {
+                  "text": "none"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT psi_mem_some_avg10 AS \"Memory running short\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT psi_mem_some_avg10 AS \"Memory running short\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Newest numbers",
+      "description": "How old the newest numbers are. Red means that the collector has stopped, and then the other numbers here are old too.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "no number",
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 120
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT CAST(strftime('%s', 'now') AS INTEGER) - CAST(ts_epoch AS INTEGER) AS \"Newest numbers\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "queryText": "SELECT CAST(strftime('%s', 'now') AS INTEGER) - CAST(ts_epoch AS INTEGER) AS \"Newest numbers\" FROM resource_samples WHERE host = 'pc' ORDER BY ts_epoch DESC LIMIT 1",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Processor",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "percent",
+          "displayName": "${__field.labels.part}",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in use' AS part, AVG(s.cpu_busy_pct) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.cpu_busy_pct IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'waiting for a disk' AS part, AVG(s.cpu_iowait_pct) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.cpu_iowait_pct IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in use' AS part, AVG(s.cpu_busy_pct) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.cpu_busy_pct IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'waiting for a disk' AS part, AVG(s.cpu_iowait_pct) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.cpu_iowait_pct IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Memory",
+      "description": "The cache is freed when a program needs the memory.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "bytes",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in use' AS part, AVG(s.mem_used_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_used_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'there is' AS part, AVG(s.mem_total_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_total_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'cache' AS part, AVG(s.mem_cached_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_cached_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'swap in use' AS part, AVG(s.swap_used_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.swap_used_b IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in use' AS part, AVG(s.mem_used_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_used_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'there is' AS part, AVG(s.mem_total_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_total_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'cache' AS part, AVG(s.mem_cached_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.mem_cached_b IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'swap in use' AS part, AVG(s.swap_used_b) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.swap_used_b IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Load",
+      "description": "How many programs run or wait to run, on average. More than you have cores means that some have to wait.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '1 minute' AS part, AVG(s.load_1m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_1m IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '5 minutes' AS part, AVG(s.load_5m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_5m IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '15 minutes' AS part, AVG(s.load_15m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_15m IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '1 minute' AS part, AVG(s.load_1m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_1m IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '5 minutes' AS part, AVG(s.load_5m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_5m IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, '15 minutes' AS part, AVG(s.load_15m) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.load_15m IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Network",
+      "description": "Without what the computer sends to itself.",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "Bps",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in' AS part, AVG(s.net_rx_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.net_rx_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'out' AS part, AVG(s.net_tx_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.net_tx_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'in' AS part, AVG(s.net_rx_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.net_rx_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'out' AS part, AVG(s.net_tx_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.net_tx_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Disk",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "Bps",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'read' AS part, AVG(s.disk_read_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.disk_read_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'written' AS part, AVG(s.disk_write_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.disk_write_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'read' AS part, AVG(s.disk_read_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.disk_read_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'written' AS part, AVG(s.disk_write_bps) AS value FROM resource_samples s WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND s.disk_write_bps IS NOT NULL GROUP BY 1 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Temperatures",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "celsius",
+          "displayName": "${__field.labels.part}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, r.part AS part, AVG(r.value) AS value FROM resource_sensor r JOIN resource_samples s ON s.id = r.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND r.kind = 'temp_c' AND r.value IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, r.part AS part, AVG(r.value) AS value FROM resource_sensor r JOIN resource_samples s ON s.id = r.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND r.kind = 'temp_c' AND r.value IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Fans",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "rotrpm",
+          "displayName": "${__field.labels.part}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, r.part AS part, AVG(r.value) AS value FROM resource_sensor r JOIN resource_samples s ON s.id = r.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND r.kind = 'fan_rpm' AND r.value IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, r.part AS part, AVG(r.value) AS value FROM resource_sensor r JOIN resource_samples s ON s.id = r.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND r.kind = 'fan_rpm' AND r.value IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Graphics card",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "percent",
+          "displayName": "${__field.labels.part}",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.util_pct) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.util_pct IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.util_pct) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.util_pct IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Graphics card: memory in use",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "mbytes",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.vram_used_mib) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.vram_used_mib IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.vram_used_mib) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.vram_used_mib IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Graphics card: temperature",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "celsius",
+          "displayName": "${__field.labels.part}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.temp_c) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.temp_c IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.temp_c) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.temp_c IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Graphics card: power",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time",
+          "unit": "watt",
+          "displayName": "${__field.labels.part}",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [
+            "time"
+          ],
+          "rawQueryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.power_w) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.power_w IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "queryText": "SELECT time, part, value FROM (SELECT CAST(s.ts_epoch / MAX(15, $__interval_ms / 1000) AS INTEGER) * MAX(15, $__interval_ms / 1000) AS time, 'card ' || (g.gpu_index + 1) AS part, AVG(g.power_w) AS value FROM resource_gpu g JOIN resource_samples s ON s.id = g.sample_id WHERE s.host = 'pc' AND s.ts_epoch BETWEEN $__from / 1000 AND $__to / 1000 AND g.power_w IS NOT NULL GROUP BY 1, 2 UNION ALL SELECT 0, part, value FROM resource_sensor WHERE 0) ORDER BY time",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "prepareTimeSeries",
+          "options": {
+            "format": "multi"
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "table",
+      "title": "What this computer is made of",
+      "description": "",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 44,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No numbers: this computer doesn't give them, or has none for this time"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "table",
+          "timeColumns": [],
+          "rawQueryText": "SELECT name AS \"Part\", model AS \"Model\" FROM part ORDER BY name",
+          "queryText": "SELECT name AS \"Part\", model AS \"Model\" FROM part ORDER BY name",
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "${ds}"
+          }
+        }
+      ]
+    }
+  ]
+}
