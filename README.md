@@ -16,6 +16,13 @@ Open one, copy the lines under "Point your AI at this", and paste them into your
 - **[Your internet connection](grafana/internet.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="grafana/images/internet-dark.png"><img src="grafana/images/internet-light.png" width="300" alt="Dashboard that shows when the internet connection was down, how quickly it answered and how fast it was"></picture>](grafana/internet.md)
 - **[Your AI usage](https://github.com/Cy130rg/router/blob/main/docs/grafana.md)** ([router project](https://github.com/Cy130rg/router))<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/ai-usage-dark.png"><img src="images/ai-usage-light.png" width="300" alt="Dashboard that shows how much of three AI plans is used, when each limit resets, and which model got the work"></picture>](https://github.com/Cy130rg/router/blob/main/docs/grafana.md)
 
+### Projects
+
+These work the same way as the dashboards.
+
+- **[A wiki for you and your AI](projects/wiki.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="projects/images/wiki-dark.png"><img src="projects/images/wiki-light.png" width="300" alt="A wiki in the browser, with a list of articles at the side and an article about a backup that stopped"></picture>](projects/wiki.md)
+- **[A name for every page on your computer](projects/web-names.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="projects/images/web-names-dark.png"><img src="projects/images/web-names-light.png" width="300" alt="Four browser windows, each with a name as its address: paper, parts, fish and grafana"></picture>](projects/web-names.md)
+
 ### Agent Instructions
 
 Instructions for adding these tools to your AI.

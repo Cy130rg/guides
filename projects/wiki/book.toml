@@ -1,0 +1,22 @@
+# The settings of your wiki. mdBook turns the folder "articles" into pages in the folder "pages".
+[book]
+title = "Our wiki"
+src = "articles"
+language = "en"
+
+[build]
+build-dir = "pages"
+create-missing = false
+# Never remove this line: without it, a command in an article's text could put any of your files into the page.
+use-default-preprocessors = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "coal"
+no-section-label = true
+
+[output.html.print]
+enable = false
+
+[output.html.fold]
+enable = false

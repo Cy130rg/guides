@@ -1,0 +1,7 @@
+# A folder of finished pages. Hidden files in it, such as .env or .git, are never shown.
+http://garden.localhost {
+	root * {$HOME}/garden/site
+	file_server {
+		hide .*
+	}
+}

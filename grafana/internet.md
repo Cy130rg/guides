@@ -25,7 +25,7 @@ The commands on this page were tried on Ubuntu 24.04, Debian 13, Fedora 45 and m
 
 **Point your AI at this:**
 
-> Set up the Grafana dashboard for this computer's internet connection from https://github.com/Cy130rg/guides/blob/v2/grafana/internet.md. Read the whole page word for word, not a summary. Follow the page, and let me run anything that needs an administrator.
+> Set up the Grafana dashboard for this computer's internet connection from https://github.com/Cy130rg/guides/blob/v3/grafana/internet.md. Read the whole page word for word, not a summary. Follow the page, and let me run anything that needs an administrator.
 
 Your AI asks you twice before it goes on: once when it has a plan, and again before it starts the small program it writes to check your connection. On Linux, you also run a few commands yourself.
 
@@ -71,7 +71,7 @@ Find out these things without changing anything:
 - Does the computer or its network belong to a company or a school? If so, tell the person, and ask them to check with their IT department first. To that department, a lookup of a made-up name every minute can look like malware.
 - Is a VPN on? If so, tell the person that the collector will measure the connection through the VPN.
 - On a Mac, is Homebrew there (`brew --version`)? This guide installs Grafana with it. If it's missing, send the person to https://brew.sh. They install it themselves, because it asks for their password.
-- Is something already using port 3000? Forgejo uses the same port as Grafana. If it's taken by something other than Grafana, choose another one, such as 3001, and use it everywhere below.
+- Is port 3001 free? A new Grafana gets that port here instead of its usual 3000, because Forgejo uses 3000 too, and our Forgehand needs Forgejo there. If 3001 is taken, choose another one, such as 3002, and use it everywhere below.
 - Is Grafana already installed? Then use it, with the port it already has, and leave its settings and its other dashboards alone. The one exception is on a Mac, where step 2 may add two lines to its settings. If it listens on more than 127.0.0.1, other computers may be able to see this dashboard too, so tell the person and ask before you add anything.
 
 Don't print the computer's own addresses, the name of its wireless network, or the list of devices in the house. You don't need them.
@@ -91,7 +91,7 @@ Then make the folder `~/net-screen-setup`, copy `net-screen.json` into it, and w
 ```ini
 [Service]
 Environment=GF_SERVER_HTTP_ADDR=127.0.0.1
-Environment=GF_SERVER_HTTP_PORT=3000
+Environment=GF_SERVER_HTTP_PORT=3001
 Environment=GF_SERVER_DOMAIN=127.0.0.1
 Environment=GF_SERVER_ENFORCE_DOMAIN=true
 Environment=GF_ANALYTICS_REPORTING_ENABLED=false
@@ -196,7 +196,7 @@ If Grafana was there before, change nothing else in `grafana.ini`. If you've jus
 provisioning = /Users/NAME/.local/share/net-screen/grafana
 [server]
 http_addr = 127.0.0.1
-http_port = 3000
+http_port = 3001
 domain = 127.0.0.1
 enforce_domain = true
 [analytics]
@@ -217,12 +217,12 @@ Then run `brew services restart grafana`.
 
 Skip this part if Grafana was there before, because the person already has a password.
 
-A new Grafana starts with the name `admin` and the password `admin`. Ask the person to open http://127.0.0.1:3000 now, sign in with those, and choose a password of their own when Grafana asks. They shouldn't skip that step, and they shouldn't tell you the password.
+A new Grafana starts with the name `admin` and the password `admin`. Ask the person to open http://127.0.0.1:3001 now, sign in with those, and choose a password of their own when Grafana asks. They shouldn't skip that step, and they shouldn't tell you the password.
 
 Check that the old password no longer works. This has to print `401`:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' -u admin:admin http://127.0.0.1:3000/api/user
+curl -s -o /dev/null -w '%{http_code}\n' -u admin:admin http://127.0.0.1:3001/api/user
 ```
 
 ### 3. Write the collector
@@ -311,7 +311,7 @@ They run while the person is signed in. If the person wants them to keep running
 
 ### 4. Check that it works
 
-Wait three minutes, then ask the person to open http://127.0.0.1:3000/d/net-screen. The panel "Answer time" should show its first points.
+Wait three minutes, then ask the person to open http://127.0.0.1:3001/d/net-screen. The panel "Answer time" should show its first points.
 
 Then ask them to try it out: they switch the network off for three minutes, and on again. If you need the internet to work, or reach this computer through that network, tell them beforehand that they won't hear from you until it's back.
 
@@ -321,7 +321,7 @@ Finish by telling the person what you installed and where each part is. On Linux
 
 ## Remove it again
 
-First stop the collector. On Linux, disable its timers, then delete them and their services. On a Mac, unload its LaunchAgents, then delete them. Then remove the dashboard from Grafana. If Grafana uses another port than 3000 on this computer, change the number in the steps below.
+First stop the collector. On Linux, disable its timers, then delete them and their services. On a Mac, unload its LaunchAgents, then delete them. Then remove the dashboard from Grafana. If Grafana uses another port than 3001 on this computer, change the number in the steps below.
 
 **On Linux,** the person runs this. The first command tells Grafana to forget where the readings were. Without it, Grafana would keep that entry:
 
@@ -330,7 +330,7 @@ printf 'apiVersion: 1\ndeleteDatasources:\n  - name: net-screen\n    orgId: 1\n'
 sudo rm /etc/grafana/provisioning/dashboards/net-screen.yaml /etc/grafana/provisioning/dashboards/net-screen.json
 sudo rm -r /var/lib/net-screen
 sudo systemctl restart grafana-server
-curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:3000/api/health
+curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:3001/api/health
 sudo rm /etc/grafana/provisioning/datasources/net-screen.yaml
 ```
 
@@ -340,15 +340,15 @@ If you gave the folder a label for SELinux, they also run `sudo semanage fcontex
 
 1. In Grafana's `provisioning` folder, replace everything in `datasources/net-screen.yaml` with the four lines that the first command above writes, from `apiVersion` to `orgId`.
 2. Delete `net-screen.yaml` and `net-screen.json` from the `dashboards` folder there.
-3. Run `brew services restart grafana`, and wait until http://127.0.0.1:3000 opens again.
+3. Run `brew services restart grafana`, and wait until http://127.0.0.1:3001 opens again.
 4. Delete `datasources/net-screen.yaml`. Then look at the folder that the `provisioning` line in `grafana.ini` names. If it's `~/.local/share/net-screen/grafana` or the `grafana` folder of another dashboard in `~/.local/share`, and there are no files left in it, take the line out and delete that folder. If the folder it was in is empty now, delete that one too.
 5. Run `brew services restart grafana` once more.
 
 On both systems, delete `~/.local/share/net-screen` at the end. On a Mac, keep the `grafana` folder in it if there are still files in that folder.
 
-If you installed Grafana for this dashboard, and it doesn't show any others, ask whether the person wants to keep it. If they do, leave its settings as they are, because they make sure that only this computer can open it. On Linux, those are in `/etc/systemd/system/grafana-server.service.d/net-screen.conf`, or in `pc-screen.conf` there if our other dashboard was set up first.
+If you installed Grafana for this dashboard, and it doesn't show any others, ask whether the person wants to keep it. If they do, leave its settings as they are, because they make sure that only this computer can open it. On Linux, those are in `/etc/systemd/system/grafana-server.service.d/net-screen.conf`, or in `pc-screen.conf` or `router-screen.conf` there if another of our dashboards was set up first.
 
-If they don't want it any more, remove Grafana the same way it was installed. On a Mac, run `brew services stop grafana` first. On Linux, that settings file stays behind, so the person then deletes it too. It's called `pc-screen.conf` if our other dashboard was set up first, so look which of the two is there. Leave all other files in that folder alone, because they aren't from our guides:
+If they don't want it any more, remove Grafana the same way it was installed. On a Mac, run `brew services stop grafana` first. On Linux, that settings file stays behind, so the person then deletes it too. It's called `pc-screen.conf` or `router-screen.conf` if another of our dashboards was set up first, so look which of the three is there, and put that name into the command. Leave all other files in that folder alone, because they aren't from our guides:
 
 ```bash
 sudo rm /etc/systemd/system/grafana-server.service.d/net-screen.conf

@@ -1,0 +1,19 @@
+# One small web server for everything you run on this computer.
+# Each project has a short file of its own in the folder "sites". You never have to change this one.
+{
+	# Only this computer can open the pages.
+	default_bind 127.0.0.1 [::1]
+	http_port 8800
+	# Plain http is enough here: nothing leaves the computer.
+	auto_https off
+	# No control port. After a change, the server is restarted.
+	admin off
+	persist_config off
+}
+
+import sites/*.caddy
+
+# Any other name gets an answer that says so.
+http:// {
+	respond "There is no page with this name here. The names are in the folder sites." 404
+}

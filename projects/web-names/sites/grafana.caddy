@@ -1,0 +1,8 @@
+# A program that has a port of its own. Some programs only answer at their own address, as Grafana in our guides does.
+# So the program gets its own address in place of the name. A question from any other website keeps its own sender, and the program can refuse it.
+http://grafana.localhost {
+	reverse_proxy 127.0.0.1:3001 {
+		header_up Host {upstream_hostport}
+		header_up Origin ^http://grafana\.localhost:8800$ http://{upstream_hostport}
+	}
+}
