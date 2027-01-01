@@ -14,13 +14,15 @@ Open one, copy the lines under "Point your AI at this", and paste them into your
 
 - **[Your computer](grafana/computer.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="grafana/images/computer-dark.png"><img src="grafana/images/computer-light.png" width="300" alt="Dashboard with charts of the processor, memory, network, disk and temperatures"></picture>](grafana/computer.md)
 - **[Your internet connection](grafana/internet.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="grafana/images/internet-dark.png"><img src="grafana/images/internet-light.png" width="300" alt="Dashboard that shows when the internet connection was down, how quickly it answered and how fast it was"></picture>](grafana/internet.md)
+- **[Your AI usage](https://github.com/Cy130rg/router/blob/main/docs/grafana.md)** ([router project](https://github.com/Cy130rg/router))<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/ai-usage-dark.png"><img src="images/ai-usage-light.png" width="300" alt="Dashboard that shows how much of three AI plans is used, when each limit resets, and which model got the work"></picture>](https://github.com/Cy130rg/router/blob/main/docs/grafana.md)
 
 ### Agent Instructions
 
-Install [xs](https://github.com/Cy130rg/xs#install) or [sudoify](https://github.com/Cy130rg/sudoify#install) first. Then give your AI the link to the tool's instructions below, and say: "Read every word, then do the setup it describes."
+Instructions for adding these tools to your AI.
 
-- **[Instructions for xs](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/xs-dark.png"><img src="images/xs-light.png" width="300" alt="A search for &quot;second database&quot; in a terminal: xs finds the session where it was decided to drop it, and the reason"></picture>](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)
-- **[Instructions for sudoify](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/sudoify-dark.png"><img src="images/sudoify-light.png" width="300" alt="A list of three sudo commands in a terminal, with the reason for the selected one under it"></picture>](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)
+- **[Instructions for xs](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)** ([xs project](https://github.com/Cy130rg/xs))<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/xs-dark.png"><img src="images/xs-light.png" width="300" alt="A search for &quot;second database&quot; in a terminal: xs finds the session where it was decided to drop it, and the reason"></picture>](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)
+- **[Instructions for sudoify](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)** ([sudoify project](https://github.com/Cy130rg/sudoify))<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/sudoify-dark.png"><img src="images/sudoify-light.png" width="300" alt="A list of three sudo commands in a terminal, with the reason for the selected one under it"></picture>](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)
+- **[Instructions for router](https://github.com/Cy130rg/router/blob/main/docs/for-your-ai.md)** ([router project](https://github.com/Cy130rg/router))
 
 ## Questions
 
