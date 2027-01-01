@@ -9,11 +9,25 @@ This gives you a dashboard in your browser that shows how your internet connecti
 
 *The figures in this picture are made up.*
 
-You don't have to set it up by hand. You need an AI that can run commands on your computer, such as Claude Code. A chat in the browser can't do this. **Point your AI at this:**
+You don't have to set it up by hand. Your AI does it with you.
 
-> Set up the Grafana dashboard for this computer's internet connection from https://github.com/Cy130rg/guides/blob/v1/grafana/internet.md. Read the whole page word for word, not a summary. Follow the page, and let me run anything that needs an administrator.
+**What you need:**
 
-It works on Linux and on a Mac, and needs up to 2.5 GB of disk space, nearly all of it for [Grafana](https://grafana.com/oss/grafana/), the free program that draws the dashboard. If you already have Grafana, your AI uses that one. Your AI asks you twice before it goes on: once when it has a plan, and again before it starts the small program it wrote for you. On Linux, you also run a few commands yourself.
+- **An AI that can run commands on your computer,** such as [Claude Code](https://claude.com/product/claude-code). A chat in the browser can't do this.
+- **Linux or a Mac,** with up to 2.5 GB of free disk space, nearly all of it for Grafana.
+- **[Grafana](https://grafana.com/oss/grafana/),** the free program that draws the dashboard. If you already have it, your AI uses that one. If not, your AI sets it up with you. Either way, it also adds a [plug-in](https://grafana.com/grafana/plugins/frser-sqlite-datasource/) that Grafana needs to show your readings.
+- **[Python 3](https://www.python.org), `curl` and `ping`.** Most computers have all three already. If one is missing, your AI tells you.
+- **On a Mac, [Homebrew](https://brew.sh),** because your AI installs Grafana with it.
+
+You don't need any of the [Cy130rg](https://cy130rg.com) tools for this.
+
+The commands on this page were tried on Ubuntu 24.04, Debian 13, Fedora 45 and macOS 26.3. Grafana was version 13.4 there, or 12.4 on Fedora, and Python was between 3.9 and 3.15. The plug-in was version 4.1.3 on Ubuntu. Linux on a computer with an ARM processor, such as a Raspberry Pi, hasn't been tried.
+
+**Point your AI at this:**
+
+> Set up the Grafana dashboard for this computer's internet connection from https://github.com/Cy130rg/guides/blob/v2/grafana/internet.md. Read the whole page word for word, not a summary. Follow the page, and let me run anything that needs an administrator.
+
+Your AI asks you twice before it goes on: once when it has a plan, and again before it starts the small program it writes to check your connection. On Linux, you also run a few commands yourself.
 
 **What it sends out.** The only way to check a connection is to use it, so the small program contacts other computers:
 

@@ -1,35 +1,29 @@
-# Guides
+# AI Guides
 
-**Things you can set up on your own computer: dashboards that your AI builds for you, and tools for working with AI.**
+**These are examples of what I've built on top of [Cy130rg](https://cy130rg.com). Point your AI at one, and it builds yours.**
 
-**Where to start:**
+Feel free to customize them to your liking. That's the intention.
 
-- If your computer is slow and you want to know why, start with [the dashboard for your computer](grafana/computer.md).
-- If your internet keeps dropping out, start with [the dashboard for your connection](grafana/internet.md).
-- If you work with an AI and can't find what it told you last month, start with [xs](https://github.com/Cy130rg/xs).
+You need an AI that can run commands on your computer, such as [Claude Code](https://claude.com/product/claude-code). A chat in the browser can't do this.
 
-Pick what you like, you don't need the rest. The dashboards work on Linux and Mac. The tools work on Linux and on Macs with Apple silicon.
+## Guides
 
-## Dashboards in your browser
+### Dashboards
 
-Your AI does most of the work here. Open a guide, copy the text near the top, and paste it into your AI. The text has a link to the guide, so your AI can read the steps and follow them. Before it changes anything, it tells you what it's going to do and asks if that's all right.
+Open one, copy the lines under "Point your AI at this", and paste them into your AI.
 
-You need an AI that can run commands on your computer, such as [Claude Code](https://claude.com/product/claude-code). The dashboards are made with [Grafana](https://grafana.com/oss/grafana/), a free program that runs on your computer and shows its pages in your browser. If you don't have it yet, setting it up is part of the guide. On Linux, you run a few of the commands yourself, because they need your password.
+- **[Your computer](grafana/computer.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="grafana/images/computer-dark.png"><img src="grafana/images/computer-light.png" width="300" alt="Dashboard with charts of the processor, memory, network, disk and temperatures"></picture>](grafana/computer.md)
+- **[Your internet connection](grafana/internet.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="grafana/images/internet-dark.png"><img src="grafana/images/internet-light.png" width="300" alt="Dashboard that shows when the internet connection was down, how quickly it answered and how fast it was"></picture>](grafana/internet.md)
 
-A small program runs in the background and collects the figures for the dashboard. They stay on your computer. If you don't want a dashboard any more, the same guide tells your AI how to remove it.
+### Agent Instructions
 
-- **[Your computer](grafana/computer.md):** how busy the processor, memory, disk, network and graphics have been.
-- **[Your internet connection](grafana/internet.md):** when it was down or slow, and usually whether the problem was in your own network or beyond it. To test the connection, it contacts a few servers on the internet, and the guide says which ones.
+Install [xs](https://github.com/Cy130rg/xs#install) or [sudoify](https://github.com/Cy130rg/sudoify#install) first. Then give your AI the link to the tool's instructions below, and say: "Read every word, then do the setup it describes."
 
-## Tools for working with AI
-
-You install each of these yourself, with one or two commands.
-
-- **[xs](https://github.com/Cy130rg/xs)** saves your AI coding sessions and lets you search them. You can look up why you did something months ago.
-- **[sudoify](https://github.com/Cy130rg/sudoify)** helps when your AI needs a command run with your password. It puts the commands in a list and gives you the reason for each one, and you choose which ones to run.
+- **[Instructions for xs](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/xs-dark.png"><img src="images/xs-light.png" width="300" alt="A search for &quot;second database&quot; in a terminal: xs finds the session where it was decided to drop it, and the reason"></picture>](https://github.com/Cy130rg/xs/blob/main/docs/for-your-ai.md)
+- **[Instructions for sudoify](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)**<br>[<picture><source media="(prefers-color-scheme: dark)" srcset="images/sudoify-dark.png"><img src="images/sudoify-light.png" width="300" alt="A list of three sudo commands in a terminal, with the reason for the selected one under it"></picture>](https://github.com/Cy130rg/sudoify/blob/main/docs/for-your-ai.md)
 
 ## Questions
 
-If something doesn't work, or you'd like a guide that isn't here, [ask on GitHub](https://github.com/orgs/Cy130rg/discussions). If you find a security problem in a guide, please [report it privately](https://github.com/Cy130rg/guides/security/advisories/new), not in a discussion. You can see everything we make on [cy130rg.com](https://cy130rg.com).
+If something doesn't work, or you'd like a guide that isn't here, [ask on GitHub](https://github.com/orgs/Cy130rg/discussions). If you find a security problem in a guide, please [report it privately](https://github.com/Cy130rg/guides/security/advisories/new), not in a discussion. All the tools are on [cy130rg.com](https://cy130rg.com).
 
 [Apache 2.0](LICENSE). Copyright 2026 Carson Day.
